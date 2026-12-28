@@ -1,0 +1,33 @@
+#db-kit,.db-frame,#db-photo {box-sizing:border-box; font-family:"Microsoft YaHei",sans-serif; color:#214937}
+#db-kit {max-width:1140px;width:94%;margin:16px auto;padding:12px 18px;border:1px solid #d8e5dd;background:#f8fbf8;border-radius:14px;text-align:left}
+.db-line {display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:4px 0}
+#db-kit [hidden]{display:none}
+#db-kit input {flex:1 1 225px;min-width:0;background:white;color:#18362c;font-size:16px;padding:10px 14px;border:1px solid #9db7a3;border-radius:8px}
+.db-line button,.db-line a {margin:0;padding:8px 13px;min-height:38px;border:1px solid #ccded0;border-radius:8px;color:#20543c;background:white;font-size:15px;line-height:1.45;cursor:pointer;text-decoration:none}
+.db-line button:hover,.db-line a:hover,#db-kit>.db-line:first-child button:last-child,.db-controls button:first-child {background:#235b3e;color:white}
+#db-kit summary {cursor:pointer;padding:8px 0;font-weight:bold}
+#db-results {max-height:38vh;overflow:auto;background:white;padding:10px;border:1px solid #dae6df;border-radius:8px}
+#db-results a {display:block;color:#154d39;padding:10px;border-bottom:1px solid #e2ebe5;text-decoration:none}
+#db-results a:hover {background:#e9f2eb}
+.db-controls {background:#f6faf6;padding:6px}
+.db-frame {width:100%;min-width:0}
+.db-frame.db-large {position:fixed!important;inset:0;z-index:1000000;display:flex;flex-direction:column;background:white}
+.db-large>.leaflet-container {flex:1;height:auto!important;min-height:0!important;max-height:none!important}
+.db-lock {overflow:hidden!important}
+.db-zoom {cursor:zoom-in}
+#db-photo {margin:auto;padding:14px;max-width:96vw;max-height:95vh;border:0;background:white;border-radius:12px;text-align:center}
+#db-photo::backdrop {background:#081b17e6}
+#db-photo img {display:block;width:auto;height:auto;max-height:72vh;max-width:89vw;object-fit:contain;margin:auto}
+#db-photo .db-line {justify-content:center}
+.db-teach .top-nav,.db-teach header,.db-teach footer {display:none!important}
+.db-teach #db-kit {position:sticky;top:0;z-index:1500;max-height:42vh;overflow:auto}
+.db-teach :is(.content-area,.main-content,.content-panel,main) :is(p,li,td,th,.panel-header,h3) {font-size:clamp(19px,1.7vw,28px)!important;line-height:1.7!important}
+.db-teach .leaflet-container {height:65vh!important}
+:is(.panel,.content-panel,.content-section,#town-name) {scroll-margin-top:115px}
+@media(max-width:600px){
+ #db-kit {padding:9px;margin:10px auto}
+ #db-kit input {flex-basis:100%}
+ .db-line button,.db-line a {font-size:14px;padding:9px 11px;min-height:42px}
+ .db-line b,.db-line strong {width:100%}
+ .db-controls {gap:4px}
+}

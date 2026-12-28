@@ -29,7 +29,7 @@
   html { scroll-behavior: smooth; }
 
   body {
-    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
     background: var(--bg-page);
     color: #1f2d1f;
     line-height: 1.6;
@@ -600,6 +600,7 @@
     .info-card { padding: 20px 18px; }
   }
 </style>
+<link rel="stylesheet" href="diebu-tools.css">
 </head>
 <body>
 
@@ -764,6 +765,7 @@
     zoom: 5,
     zoomControl: true
   });
+    window.diebuMap = map;
 
   // ==========================================
   // 2. 高德底图（裸瓦片直连）
@@ -1139,5 +1141,7 @@
   // 初始化：确保地图面板激活时尺寸正确
   setTimeout(function() { map.invalidateSize(); }, 200);
 </script>
+<script src="diebu-index.js"></script>
+<script src="diebu-tools.js"></script>
 </body>
 </html>

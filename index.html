@@ -66,6 +66,7 @@
     .top-nav a { padding: 10px 9px; font-size: 13px; }
   }
 </style>
+<link rel="stylesheet" href="diebu-tools.css">
 </head>
 <body>
 
@@ -148,6 +149,7 @@
 
 <script>
   var map = L.map('leaflet-map').setView([34.08, 103.25], 10);
+    window.diebuMap = map;
 
   var streetLayer = L.tileLayer('https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}', { subdomains: ['1','2','3','4'], attribution: '&copy; 高德地图', maxZoom: 18 });
   var satelliteLayer = L.tileLayer('https://webst0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=6&x={x}&y={y}&z={z}', { subdomains: ['1','2','3','4'], attribution: '&copy; 高德地图', maxZoom: 18 });
@@ -218,7 +220,7 @@
 
     riverLayer.bringToFront();
     riverLabelLayer.bringToFront();
-    try { map.fitBounds(riverLayer.getBounds(), { padding: [20, 20] }); } catch (e) {}
+    try { if (!map.diebuManual) { map.fitBounds(riverLayer.getBounds(), { padding: [20, 20] }); map.diebuBounds = riverLayer.getBounds(); } } catch (e) {}
     applyDiebuGreenRiver();
   }
 
@@ -279,7 +281,7 @@
         }), interactive: false, zIndexOffset: 1000
       }).addTo(map);
 
-      try { map.fitBounds(diebuLayer.getBounds(), { padding: [30, 30] }); } catch (e) {}
+      try { if (!map.diebuManual) { map.fitBounds(diebuLayer.getBounds(), { padding: [30, 30] }); map.diebuBounds = diebuLayer.getBounds(); } } catch (e) {}
 
       applyDiebuGreenRiver();
     }
@@ -370,5 +372,7 @@
     alert('地图边界数据加载失败，请确认 gannan.json 与 diebu.json 已上传且文件名一致。');
   });
 </script>
+<script src="diebu-index.js"></script>
+<script src="diebu-tools.js"></script>
 </body>
 </html>

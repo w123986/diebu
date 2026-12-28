@@ -403,6 +403,7 @@
     .side-nav button { font-size: 12.5px; padding: 7px 12px; }
   }
 </style>
+<link rel="stylesheet" href="diebu-tools.css">
 </head>
 <body>
 
@@ -496,7 +497,7 @@
                 <h3>扎尕那：石头城里的农林牧复合系统</h3>
                 <p>扎尕那藏语意为“石匣子”，由四个藏族村落组成。这里的先民在海拔 2400—3300 米之间，创造了<strong>“高山放牧、山坡林业、河谷农耕”</strong>的农林牧垂直立体循环模式，2017 年被联合国粮农组织认定为<strong>全球重要农业文化遗产（GIAHS）</strong>。</p>
                 <p>从地理视角看，扎尕那是“地方尺度”上人地关系最和谐的缩影：<strong>民居依山就势（适应地形），榻板房外不见木（适应气候），梯田沿等高线分布（保持水土）</strong>。这不仅是地理知识的应用，更是藏族生态智慧的体现。</p>
-                <a href="global.html" style="display: inline-block; margin-top: 10px; background: #2c5f2d; color: #fff; text-decoration: none; padding: 6px 15px; border-radius: 4px; font-size: 13px;">
+                <a href="global.html#panel-3" style="display: inline-block; margin-top: 10px; background: #2c5f2d; color: #fff; text-decoration: none; padding: 6px 15px; border-radius: 4px; font-size: 13px;">
                   🔍 切换至全球尺度，看扎尕那的世界坐标 →
                 </a>
               </div>
@@ -690,6 +691,7 @@
 
     // ---------- 地图初始化 ----------
     var map = L.map('county-map').setView([34.08, 103.25], 10);
+    window.diebuMap = map;
 
     var streetLayer = L.tileLayer(
       'https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}',
@@ -769,7 +771,7 @@
         if (riverLayer) riverLayer.bringToFront();
 
         try {
-          map.fitBounds(riverLayer.getBounds(), { padding: [20, 20] });
+          if (!map.diebuManual) { map.fitBounds(riverLayer.getBounds(), { padding: [20, 20] }); map.diebuBounds = riverLayer.getBounds(); }
         } catch (e) {}
       })
       .catch(function(err) {
@@ -847,5 +849,7 @@
     observer.observe(mapPanel, { attributes: true });
   })();
 </script>
+<script src="diebu-index.js"></script>
+<script src="diebu-tools.js"></script>
 </body>
 </html>
