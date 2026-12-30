@@ -403,11 +403,13 @@
     .side-nav button { font-size: 12.5px; padding: 7px 12px; }
   }
 
-  /* ===== 县域双图组合：上交互、下静态对照 ===== */
+  /* ===== 县域双图组合：左右同行并排 ===== */
   .map-duo {
     display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 18px;
     margin-top: 18px;
+    align-items: stretch;
   }
   .map-duo .map-container {
     margin: 0;
@@ -418,6 +420,8 @@
     border-radius: 10px;
     overflow: hidden;
     background: #fff;
+    display: flex;
+    flex-direction: column;
   }
   .map-block .map-header {
     padding: 11px 16px;
@@ -434,6 +438,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) 210px;
     background: #f6f8f6;
+    flex: 1;
   }
   .static-img-link {
     display: flex;
@@ -484,7 +489,8 @@
       border-top: 1px solid #e1e8e1;
     }
   }
-  @media (max-width: 760px) {
+  @media (max-width: 960px) {
+    .map-duo { grid-template-columns: 1fr; }
     #county-map { height: 320px; }
     .map-block .map-header h2 { font-size: 14px; }
     .static-map-body img { max-height: none; }
@@ -586,17 +592,17 @@
                 <span class="map-tips">县界 · 山地 · 河谷</span>
               </div>
               <div class="static-map-body">
-                <a class="static-img-link" href="images/country-4.png" target="_blank" rel="noopener" title="点击在新标签页查看高清原图">
-                  <img src="images/country-4.png" alt="迭部县地形图：县界、山地与河谷">
+                <a class="static-img-link" href="images/country-4.jpg" target="_blank" rel="noopener" title="点击在新标签页查看高清原图">
+                  <img src="images/country-4.jpg" alt="迭部县地形图：县界、山地与河谷">
                 </a>
                 <aside class="static-guide">
-                  <h3>对照读图三步</h3>
+                  <h3>读图小提示</h3>
                   <ol>
-                    <li>看颜色：地势哪里高，哪里低？怎样分布？。</li>
-                    <li>找县城和乡镇：它们多沿什么地形分布？</li>
+                    <li>沿白龙江自西向东找出电尕镇。</li>
+                    <li>观察南北两侧山地与支流汇入口。</li>
                     <li>回到上方交互地图，缩放验证聚落位置。</li>
                   </ol>
-                  <a class="guide-btn" href="images/country-4.png" target="_blank" rel="noopener">查看高清原图 ↗</a>
+                  <a class="guide-btn" href="images/country-4.jpg" target="_blank" rel="noopener">查看高清原图 ↗</a>
                 </aside>
               </div>
             </div>
