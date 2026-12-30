@@ -433,18 +433,19 @@
     height: 420px;
   }
 
-  /* 静态地形图：左图右导，完整显示不裁切 */
-  .static-map-body {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 210px;
-    background: #f6f8f6;
+  /* 静态地形图：上图下提示（可折叠） */
+  .static-map-card .static-map-body {
+    display: flex;
+    flex-direction: column;
     flex: 1;
+    background: #f6f8f6;
   }
   .static-img-link {
     display: flex;
     align-items: center;
     justify-content: center;
     min-width: 0;
+    padding: 10px;
   }
   .static-map-body img {
     display: block;
@@ -452,23 +453,46 @@
     height: 420px;
     object-fit: contain;
   }
-  .static-guide {
-    padding: 16px;
-    border-left: 1px solid #e1e8e1;
+
+  /* 可折叠读图小提示 */
+  .collapsible-guide {
+    border-top: 1px solid #e1e8e1;
+    background: #f6f8f6;
+  }
+  .collapsible-guide summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #2c5f2d;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    user-select: none;
+  }
+  .collapsible-guide summary::-webkit-details-marker { display: none; }
+  .collapsible-guide summary::before {
+    content: '▸';
+    display: inline-block;
+    font-size: 13px;
+    color: #2c5f2d;
+    transition: transform .15s;
+  }
+  .collapsible-guide[open] summary::before {
+    transform: rotate(90deg);
+  }
+  .collapsible-guide .guide-content {
+    padding: 0 16px 14px;
     font-size: 13px;
     color: #4d5c4d;
     line-height: 1.7;
   }
-  .static-guide h3 {
-    font-size: 14px;
-    color: #2c5f2d;
-    margin-bottom: 8px;
-  }
-  .static-guide ol {
+  .collapsible-guide .guide-content ol {
     padding-left: 18px;
-    margin: 0 0 14px;
+    margin: 0 0 12px;
   }
-  .static-guide li { margin-bottom: 6px; }
+  .collapsible-guide .guide-content li { margin-bottom: 6px; }
   .guide-btn {
     display: inline-block;
     padding: 6px 11px;
@@ -481,20 +505,13 @@
   }
   .guide-btn:hover { background: #1d4d1e; }
 
-  @media (max-width: 1180px) {
-    .static-map-body { grid-template-columns: 1fr; }
-    .static-map-body img { height: auto; max-height: 480px; }
-    .static-guide {
-      border-left: 0;
-      border-top: 1px solid #e1e8e1;
-    }
-  }
   @media (max-width: 960px) {
     .map-duo { grid-template-columns: 1fr; }
     #county-map { height: 320px; }
     .map-block .map-header h2 { font-size: 14px; }
-    .static-map-body img { max-height: none; }
-    .static-guide { padding: 12px 14px; }
+    .static-map-body img { height: auto; max-height: 480px; }
+    .collapsible-guide summary { padding: 9px 14px; }
+    .collapsible-guide .guide-content { padding: 0 14px 12px; }
   }
 
   /* ===== 走进扎尕那：两张村寨图同行并排 ===== */
@@ -585,25 +602,27 @@
               <div id="county-map"></div>
             </div>
 
-            <!-- 辅图：静态地形对照图 -->
+            <!-- 辅图：静态地形对照图（上图下提示） -->
             <div class="map-block static-map-card">
               <div class="map-header">
-                <h2>🗺️ 迭部县地形图</h2>
+                <h2>🗺️ 地形对照：迭部县地形图</h2>
                 <span class="map-tips">县界 · 山地 · 河谷</span>
               </div>
               <div class="static-map-body">
-                <a class="static-img-link" href="images/country-4.png" target="_blank" rel="noopener" title="点击在新标签页查看高清原图">
-                  <img src="images/country-4.png" alt="迭部县地形图：县界、山地与河谷">
+                <a class="static-img-link" href="images/country-4.jpg" target="_blank" rel="noopener" title="点击在新标签页查看高清原图">
+                  <img src="images/country-4.jpg" alt="迭部县地形图：县界、山地与河谷">
                 </a>
-                <aside class="static-guide">
-                  <h3>读图小提示</h3>
-                  <ol>
-                    <li>沿白龙江自西向东找出电尕镇。</li>
-                    <li>观察南北两侧山地与支流汇入口。</li>
-                    <li>回到上方交互地图，缩放验证聚落位置。</li>
-                  </ol>
-                  <a class="guide-btn" href="images/country-4.png" target="_blank" rel="noopener">查看高清原图 ↗</a>
-                </aside>
+                <details class="collapsible-guide">
+                  <summary>读图小提示</summary>
+                  <div class="guide-content">
+                    <ol>
+                      <li>看颜色：地势哪里高、哪里低？相对高差有多大？</li>
+                      <li>找县城和乡镇：它们多沿什么地形分布？</li>
+                      <li>联系中国尺度：迭部的高山深谷怎样影响当地人们的生产生活？</li>
+                    </ol>
+                    <a class="guide-btn" href="images/country-4.jpg" target="_blank" rel="noopener">查看高清原图 ↗</a>
+                  </div>
+                </details>
               </div>
             </div>
           </div>
