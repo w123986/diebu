@@ -402,6 +402,131 @@
     .page-layout { padding: 0 10px; }
     .side-nav button { font-size: 12.5px; padding: 7px 12px; }
   }
+
+  /* ===== 县域双图组合：上交互、下静态对照 ===== */
+  .map-duo {
+    display: grid;
+    gap: 18px;
+    margin-top: 18px;
+  }
+  .map-duo .map-container {
+    margin: 0;
+    box-shadow: none;
+  }
+  .map-block {
+    border: 1px solid #dfe8df;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .map-block .map-header {
+    padding: 11px 16px;
+  }
+  .map-block .map-header h2 {
+    font-size: 16px;
+  }
+  #county-map {
+    height: 420px;
+  }
+
+  /* 静态地形图：左图右导，完整显示不裁切 */
+  .static-map-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 210px;
+    background: #f6f8f6;
+  }
+  .static-img-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+  }
+  .static-map-body img {
+    display: block;
+    width: 100%;
+    height: 420px;
+    object-fit: contain;
+  }
+  .static-guide {
+    padding: 16px;
+    border-left: 1px solid #e1e8e1;
+    font-size: 13px;
+    color: #4d5c4d;
+    line-height: 1.7;
+  }
+  .static-guide h3 {
+    font-size: 14px;
+    color: #2c5f2d;
+    margin-bottom: 8px;
+  }
+  .static-guide ol {
+    padding-left: 18px;
+    margin: 0 0 14px;
+  }
+  .static-guide li { margin-bottom: 6px; }
+  .guide-btn {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 5px;
+    background: #2c5f2d;
+    color: #fff;
+    text-decoration: none;
+    font-size: 12px;
+    transition: background .15s;
+  }
+  .guide-btn:hover { background: #1d4d1e; }
+
+  @media (max-width: 1180px) {
+    .static-map-body { grid-template-columns: 1fr; }
+    .static-map-body img { height: auto; max-height: 480px; }
+    .static-guide {
+      border-left: 0;
+      border-top: 1px solid #e1e8e1;
+    }
+  }
+  @media (max-width: 760px) {
+    #county-map { height: 320px; }
+    .map-block .map-header h2 { font-size: 14px; }
+    .static-map-body img { max-height: none; }
+    .static-guide { padding: 12px 14px; }
+  }
+
+  /* ===== 走进扎尕那：两张村寨图同行并排 ===== */
+  .village-photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 18px 0 20px;
+    align-items: stretch;
+  }
+  .village-photo-card {
+    margin: 0;
+    padding: 10px 10px 12px;
+    background: #f8fbf8;
+    border: 1px solid #e1ece1;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+  }
+  .village-photo-card img {
+    display: block;
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 6px;
+    background: #eef3ee;
+  }
+  .village-photo-card figcaption {
+    margin-top: 9px;
+    font-size: 13px;
+    color: #506350;
+    line-height: 1.5;
+    text-align: center;
+  }
+  @media (max-width: 760px) {
+    .village-photo-grid { grid-template-columns: 1fr; gap: 14px; }
+    .village-photo-card img { height: 210px; }
+  }
 </style>
 </head>
 <body>
@@ -441,13 +566,40 @@
     <div class="content-panel active" id="panel-1">
       <div class="panel-card">
         <div class="panel-header">一、地图上的县域视角</div>
-        <div class="panel-body"><p>在县域全图上沿白龙江由西向东读图，先找电尕镇，再辨认支流汇入口和两侧山地。地图上的县界、河道与地名分别说明范围、水流路径和居民点的位置。</p><figure style="margin:18px 0;text-align:center"><img src="images/xian-1.jpg" alt="迭部县地形图 · 县界、山地与河谷" style="display:block;margin:auto;width:100%;max-width:880px;height:auto;object-fit:contain"><figcaption style="font-size:14px;color:#506350;margin:8px 0">迭部县地形图 · 县界、山地与河谷</figcaption></figure>
-          <div class="map-container">
-            <div class="map-header">
-              <h2>📍 缩放地图，观察白龙江干流、支流与聚落的分布关系</h2>
-              <span class="map-tips">当前视角：<strong id="scale-label">迭部县域尺度</strong></span>
+        <div class="panel-body">
+          <p>在县域全图上沿白龙江由西向东读图，先找电尕镇，再辨认支流汇入口和两侧山地。地图上的县界、河道与地名分别说明范围、水流路径和居民点的位置。</p>
+
+          <div class="map-duo">
+            <!-- 主图：交互地图 -->
+            <div class="map-block map-container">
+              <div class="map-header">
+                <h2>📍 交互地图：缩放观察白龙江、支流与聚落</h2>
+                <span class="map-tips">当前视角：<strong id="scale-label">迭部县域尺度</strong></span>
+              </div>
+              <div id="county-map"></div>
             </div>
-            <div id="county-map"></div>
+
+            <!-- 辅图：静态地形对照图 -->
+            <div class="map-block static-map-card">
+              <div class="map-header">
+                <h2>🗺️ 地形对照：迭部县地形图</h2>
+                <span class="map-tips">县界 · 山地 · 河谷</span>
+              </div>
+              <div class="static-map-body">
+                <a class="static-img-link" href="images/xian-1.jpg" target="_blank" rel="noopener" title="点击在新标签页查看高清原图">
+                  <img src="images/xian-1.jpg" alt="迭部县地形图：县界、山地与河谷">
+                </a>
+                <aside class="static-guide">
+                  <h3>对照读图三步</h3>
+                  <ol>
+                    <li>沿白龙江自西向东找出电尕镇。</li>
+                    <li>观察南北两侧山地与支流汇入口。</li>
+                    <li>回到上方交互地图，缩放验证聚落位置。</li>
+                  </ol>
+                  <a class="guide-btn" href="images/xian-1.jpg" target="_blank" rel="noopener">查看高清原图 ↗</a>
+                </aside>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -501,7 +653,16 @@
                 </a>
               </div>
             </div>
-          </div><figure style="margin:18px 0;text-align:center"><img src="images/town-yiwa-2.jpg" alt="益哇镇村寨 · 观察屋顶与房屋的排列" style="display:block;margin:auto;width:100%;max-width:880px;height:auto;object-fit:contain"><figcaption style="font-size:14px;color:#506350;margin:8px 0">益哇镇村寨 · 观察屋顶与房屋的排列</figcaption></figure><figure style="margin:18px 0;text-align:center"><img src="images/quanqiu-3.jpg" alt="村寨周边的田地与林地（微观迭部）" style="display:block;margin:auto;width:100%;max-width:880px;height:auto;object-fit:contain"><figcaption style="font-size:14px;color:#506350;margin:8px 0">村寨周边的田地与林地（微观迭部）</figcaption></figure><div style="margin:18px 0;line-height:1.85"><h3 style="color:#2c5f2d;font-size:18px;margin-bottom:8px">村寨周围有哪些生产活动？</h3><p>耕作、林中采集和放牧利用山地的不同部位。对照视频记录农户从村寨前往哪些地方、从事哪些活动。季节变化中的劳动安排和家庭分工，很难从一张照片中看出来。</p><p><a href="https://tv.cctv.com/2024/03/13/VIDE0BFB1Me0MCmSWo3Qka71240313.shtml" target="_blank" rel="noopener noreferrer">央视网《农耕探文明》第10集 · 甘肃迭部扎尕那</a></p><p>在中国地形图中查找高原东缘，在省域图中比较甘南与河西，再阅读全球农业文化遗产资料。回到村寨照片，选择最能解释当地土地利用的一项资料，补充你的判断。</p></div>
+          </div><div class="village-photo-grid">
+            <figure class="village-photo-card">
+              <img src="images/town-yiwa-2.jpg" alt="益哇镇村寨 · 观察屋顶与房屋的排列">
+              <figcaption>益哇镇村寨 · 观察屋顶与房屋的排列</figcaption>
+            </figure>
+            <figure class="village-photo-card">
+              <img src="images/quanqiu-3.jpg" alt="村寨周边的田地与林地（微观迭部）">
+              <figcaption>村寨周边的田地与林地（微观迭部）</figcaption>
+            </figure>
+          </div><div style="margin:18px 0;line-height:1.85"><h3 style="color:#2c5f2d;font-size:18px;margin-bottom:8px">村寨周围有哪些生产活动？</h3><p>耕作、林中采集和放牧利用山地的不同部位。对照视频记录农户从村寨前往哪些地方、从事哪些活动。季节变化中的劳动安排和家庭分工，很难从一张照片中看出来。</p><p><a href="https://tv.cctv.com/2024/03/13/VIDE0BFB1Me0MCmSWo3Qka71240313.shtml" target="_blank" rel="noopener noreferrer">央视网《农耕探文明》第10集 · 甘肃迭部扎尕那</a></p><p>在中国地形图中查找高原东缘，在省域图中比较甘南与河西，再阅读全球农业文化遗产资料。回到村寨照片，选择最能解释当地土地利用的一项资料，补充你的判断。</p></div>
         </div>
       </div>
     </div>
