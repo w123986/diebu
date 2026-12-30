@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>中国尺度看迭部 · 左侧导航交互地图</title>
-<!-- 引入 Leaflet 地图库的 CSS -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -28,7 +27,6 @@
   header h1 { font-size: 24px; letter-spacing: 2px; }
   header p  { font-size: 14px; opacity: .85; margin-top: 4px; }
 
-  /* 顶部导航栏（保留小屏或辅助跳转） */
   .top-nav {
     display: flex;
     justify-content: center;
@@ -54,7 +52,6 @@
   .top-nav a:hover { color: #fff; border-bottom-color: #8fc98f; }
   .top-nav a.active { color: #fff; border-bottom-color: #f0c040; font-weight: 600; }
 
-  /* 主布局：左侧标题栏 + 右侧内容区 */
   .main-wrapper {
     display: flex;
     flex: 1;
@@ -66,7 +63,6 @@
     align-items: flex-start;
   }
 
-  /* 左侧导航（点击切换内容） */
   .sidebar {
     width: 260px;
     flex-shrink: 0;
@@ -75,7 +71,7 @@
     box-shadow: 0 2px 12px rgba(0,0,0,.06);
     padding: 16px 0;
     position: sticky;
-    top: 74px; /* 顶部导航高度预留 */
+    top: 74px;
     max-height: calc(100vh - 100px);
     overflow-y: auto;
     border: 1px solid #e0ebe0;
@@ -129,7 +125,6 @@
     color: #1d4d1e;
   }
 
-  /* 右侧内容面板 */
   .content-panel {
     flex: 1;
     min-width: 0;
@@ -142,7 +137,6 @@
     min-height: 520px;
   }
 
-  /* 内容区块（默认隐藏，通过JS控制显示） */
   .content-section {
     display: none;
     animation: fadeIn 0.2s ease;
@@ -164,7 +158,6 @@
     font-weight: 600;
   }
 
-  /* 交互地图板块 */
   .map-container {
     background: #fff;
     border-radius: 10px;
@@ -187,7 +180,6 @@
   #china-map { width: 100%; height: 380px; z-index: 1; }
   .leaflet-control-attribution { font-size: 10px !important; }
 
-  /* 知识点卡片布局 */
   .info-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -218,7 +210,6 @@
     padding: 1px 6px; border-radius: 4px; font-weight: 600;
   }
 
-  /* 数据框样式 */
   .data-box {
     background: #eef5ee; border-left: 4px solid #8fc98f;
     border-radius: 6px; padding: 12px 16px; margin: 12px 0;
@@ -226,7 +217,6 @@
   }
   .data-box strong { color: #1d4d1e; }
 
-  /* 图片排版样式 */
   .img-compare-container {
     display: flex;
     gap: 10px;
@@ -241,7 +231,7 @@
   }
   .img-compare-item img {
     width: 100%;
-    height: 180px;    /* 内容2照片高度调整为180px */
+    height: 180px;
     object-fit: cover;
     border-radius: 6px;
     background: #eef3ee;
@@ -258,7 +248,7 @@
   }
   .img-single-container img {
     width: 100%;
-    height: 240px;    /* 内容3照片高度调整为240px */
+    height: 240px;
     object-fit: cover;
     border-radius: 6px;
     background: #eef3ee;
@@ -270,7 +260,6 @@
     margin-top: 4px;
   }
 
-  /* 教材链接模块样式 */
   .textbook-link-box {
     background: #fff;
     border-radius: 10px;
@@ -318,7 +307,6 @@
     font-weight: bold;
   }
 
-  /* 探究任务按钮及反馈 */
   .task-btn {
     background: #2c5f2d;
     color: #fff;
@@ -340,6 +328,198 @@
     font-size: 14px;
     color: #8a2b1d;
     border-radius: 0 8px 8px 0;
+  }
+
+  /* ========== 新增：气候图与读图提示布局 ========== */
+  .climate-figure-wrap {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    margin: 18px 0 12px;
+    flex-wrap: wrap;
+  }
+  .climate-figure-main {
+    flex: 1 1 560px;
+    min-width: 280px;
+  }
+  .climate-figure-main figure {
+    margin: 0;
+    text-align: center;
+  }
+  .climate-figure-main img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid #d8e3d8;
+    background: #fff;
+  }
+  .climate-figure-main figcaption {
+    font-size: 13px;
+    color: #506350;
+    margin-top: 6px;
+    line-height: 1.6;
+  }
+  .climate-tip-box {
+    flex: 0 0 260px;
+    background: #f3f8f1;
+    border: 1px solid #cfe0cf;
+    border-left: 5px solid #f0c040;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: #2c5f2d;
+    box-shadow: 0 2px 8px rgba(0,0,0,.04);
+  }
+  .climate-tip-box h4 {
+    font-size: 14px;
+    color: #1d4d1e;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .climate-tip-toggle {
+    width: 100%;
+    text-align: left;
+    background: #2c5f2d;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 12px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    transition: background .2s;
+  }
+  .climate-tip-toggle:hover { background: #1d4d1e; }
+  .climate-tip-toggle .arrow {
+    font-size: 12px;
+    transition: transform .2s;
+  }
+  .climate-tip-toggle.open .arrow { transform: rotate(180deg); }
+  .climate-tip-content {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: #ffffff;
+    border: 1px dashed #b9cfb9;
+    border-radius: 8px;
+    line-height: 1.75;
+  }
+  .climate-tip-content.open { display: block; }
+  .climate-tip-content p { margin-bottom: 8px; font-size: 13px; }
+  .climate-tip-content .q {
+    color: #8a2b1d;
+    font-weight: 600;
+  }
+  .climate-tip-content .a {
+    color: #2c5f2d;
+    font-weight: 600;
+  }
+
+  /* ========== 新增：地图视角板块 - 交互地图与高清地图并排 ========== */
+  .map-pair-row {
+    display: flex;
+    gap: 18px;
+    align-items: stretch;
+    flex-wrap: wrap;
+    margin: 16px 0 20px;
+  }
+  .map-pair-col {
+    flex: 1 1 480px;
+    min-width: 280px;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,.08);
+    border: 1px solid #e0ebe0;
+  }
+  .map-pair-col .map-header {
+    flex-shrink: 0;
+  }
+  .map-pair-col .map-body {
+    flex: 1;
+    min-height: 340px;
+    position: relative;
+  }
+  #china-map {
+    width: 100%;
+    height: 100%;
+    min-height: 340px;
+    z-index: 1;
+  }
+  .map-pair-col .map-body .leaflet-container {
+    height: 100%;
+    min-height: 340px;
+  }
+  .map-pair-photo-col {
+    flex: 1 1 380px;
+    min-width: 280px;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,.08);
+    border: 1px solid #e0ebe0;
+  }
+  .map-pair-photo-col .photo-header {
+    padding: 10px 16px;
+    background: #eef3ee;
+    border-bottom: 1px solid #d0dcd0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .map-pair-photo-col .photo-header h2 {
+    font-size: 15px;
+    color: #2c5f2d;
+  }
+  .map-pair-photo-col .photo-body {
+    flex: 1;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .map-pair-photo-col .photo-body img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #eef3ee;
+    border: 1px solid #d8e3d8;
+  }
+  .map-pair-photo-col .photo-body .photo-caption {
+    font-size: 12px;
+    color: #7a857a;
+    line-height: 1.6;
+  }
+  .map-pair-photo-col .photo-body .photo-caption strong {
+    color: #2c5f2d;
+  }
+  .map-pair-photo-col .photo-body .view-btn {
+    display: inline-block;
+    align-self: flex-start;
+    background: #2c5f2d;
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    padding: 6px 14px;
+    border-radius: 6px;
+    transition: background .2s;
+  }
+  .map-pair-photo-col .photo-body .view-btn:hover {
+    background: #1d4d1e;
   }
 
   footer {
@@ -389,16 +569,21 @@
       width: 100%;
     }
     .info-grid { grid-template-columns: 1fr; }
-    #china-map { height: 300px; }
+    #china-map { height: 300px; min-height: 300px; }
     .textbook-table th, .textbook-table td { padding: 8px; font-size: 12px; }
-    .img-compare-item img { height: 140px; }   /* 小屏时也适当调整 */
+    .img-compare-item img { height: 140px; }
     .img-single-container img { height: 180px; }
+    .climate-tip-box { flex: 1 1 100%; }
+    .map-pair-col, .map-pair-photo-col { flex: 1 1 100%; }
+    .map-pair-photo-col .photo-body img { height: 200px; }
   }
   @media (max-width: 500px) {
     .sidebar-item { font-size: 13px; padding: 8px 10px; }
     .section-title { font-size: 19px; }
     .img-compare-item img { height: 120px; }
     .img-single-container img { height: 150px; }
+    .map-pair-photo-col .photo-body img { height: 170px; }
+    .climate-figure-main img { border-radius: 6px; }
   }
 </style>
 </head>
@@ -409,7 +594,6 @@
   <p>中国尺度看迭部 · 地形、气候与水系</p>
 </header>
 
-<!-- 顶部导航栏 (保留) -->
 <nav class="top-nav">
   <a href="index.html">首页</a>
   <a href="global.html">全球尺度</a>
@@ -420,9 +604,7 @@
   <a href="message.html">互动留言</a>
 </nav>
 
-<!-- 主布局：左侧标题栏 + 右侧内容区 -->
 <div class="main-wrapper">
-  <!-- 左侧导航栏 (点击切换) -->
   <aside class="sidebar">
     <h3>📌 内容导航</h3>
     <button class="sidebar-item active" data-target="section-map">📍 地图上的中国视角 <span class="badge">1</span></button>
@@ -434,19 +616,45 @@
     <button class="sidebar-item" data-target="section-task">✏️ 互动探究任务 <span class="badge">7</span></button>
   </aside>
 
-  <!-- 右侧内容面板 -->
   <div class="content-panel">
 
-    <!-- 1. 地图视角 -->
+    <!-- 1. 地图视角（交互地图 + 高清地形图并排） -->
     <section id="section-map" class="content-section active-section">
-      <h2 class="section-title">一、地图上的中国视角</h2><p>先在全国图上找甘肃省，再看它与四川省相邻的南部地区。迭部县位于甘南藏族自治州。下方交互地图可继续观察高原东缘的山地和河流。</p><figure style="margin:18px 0;text-align:center"><img src="images/china-1.jpg" alt="中国政区图 · 甘肃省在全国的位置" style="display:block;margin:auto;width:100%;max-width:880px;height:auto;object-fit:contain"><figcaption style="font-size:14px;color:#506350;margin:8px 0">中国政区图 · 甘肃省在全国的位置</figcaption></figure>
-      <div class="map-container">
-        <div class="map-header">
-          <h2>📍 拖动/缩放地图，观察迭部在中国三级阶梯中的位置</h2>
-          <span class="map-tips">当前视角：<strong id="scale-label">中国全域尺度</strong></span>
+      <h2 class="section-title">一、地图上的中国视角</h2>
+      <p>先在全国图上找甘肃省，再看它与四川省相邻的南部地区。迭部县位于甘南藏族自治州。下方交互地图可继续观察高原东缘的山地和河流。</p>
+
+      <!-- 并排地图区：左交互地图，右高清地形图 -->
+      <div class="map-pair-row">
+        <!-- 左侧：交互地图 -->
+        <div class="map-pair-col">
+          <div class="map-header">
+            <h2>📍 拖动/缩放地图，观察迭部在中国三级阶梯中的位置</h2>
+            <span class="map-tips">当前视角：<strong id="scale-label">中国全域尺度</strong></span>
+          </div>
+          <div class="map-body">
+            <div id="china-map"></div>
+          </div>
         </div>
-        <div id="china-map"></div>
+
+        <!-- 右侧：高清地形图 -->
+        <div class="map-pair-photo-col">
+          <div class="photo-header">
+            <h2>🗺️ 地形对照：中国地形图</h2>
+            <span class="map-tips">三级阶梯、迭部位置</span>
+          </div>
+          <div class="photo-body">
+            <img src="images/zhongguo-5.jpg" alt="迭部县地形图：县界、山地与河谷">
+            <div class="photo-caption">
+              <strong>对照读图三步：</strong><br>
+              1. 沿白龙江自西向东找出迭部县。<br>
+              2. 观察南北两侧山地与支流汇入口。<br>
+              3. 回到上方交互地图，缩放验证聚落位置。
+            </div>
+            <a href="images/zhongguo-5.jpg" target="_blank" class="view-btn">查看高清原图 ↗</a>
+          </div>
+        </div>
       </div>
+
       <p style="font-size:14px; color:#556055; margin-top:8px;">💡 地图中展示了中国三级阶梯分界线、主要山脉（秦岭、岷山）、白龙江与洮河示意，以及迭部县位置。缩放地图可体验不同尺度。</p>
     </section>
 
@@ -455,7 +663,7 @@
       <h2 class="section-title">二、地势阶梯：站在第一级与第二级之间</h2>
       <div class="info-card" style="border-top-color:#8fc98f;">
         <p>中国地势“西高东低，呈三级阶梯状分布”，第一级阶梯以青藏高原为主体，平均海拔 4000 米以上；第二级阶梯以高原和盆地为主，海拔多在 1000—2000 米。迭部恰恰站在这两级阶梯的交界地带。</p>
-<p>从青藏高原向东观察，地势逐渐向较低的高原、盆地过渡。迭部处在高原东缘的山地。地势阶梯图概括大范围的高低变化，附近山峰和河谷之间的高差还要在更详细的地形图上辨认。</p>
+        <p>从青藏高原向东观察，地势逐渐向较低的高原、盆地过渡。迭部处在高原东缘的山地。地势阶梯图概括大范围的高低变化，附近山峰和河谷之间的高差还要在更详细的地形图上辨认。</p>
         <div class="img-compare-container">
           <div class="img-compare-item">
             <img src="images/zhongguo-1.jpg" alt="高山峡谷地貌">
@@ -482,26 +690,49 @@
       </div>
     </section>
 
-    <!-- 4. 气候特征 -->
+    <!-- 4. 气候特征（新增气候类型分布图 + 可展开读图提示） -->
     <section id="section-climate" class="content-section">
-<h2 class="section-title">四、气候特征与山地环境</h2>
+      <h2 class="section-title">四、气候特征与山地环境</h2>
       <div class="info-card" style="border-top-color:#8fc98f;">
-<p>在中国年降水量分布图上，从东南沿海向西北内陆观察，降水总体减少。迭部位于甘肃南部，认识这里的气候还要考虑高原东缘的山地起伏。</p><p>山坡与河谷之间存在高差，同一山地的不同坡向接收太阳辐射的条件也有差异。比较植被时，先核对海拔和坡向，再考虑土壤、耕作和放牧等因素。仅凭森林照片不能推算年降水量。</p>
+        <p>在中国年降水量分布图上，从东南沿海向西北内陆观察，降水总体减少。迭部位于甘肃南部，认识这里的气候还要考虑高原东缘的山地起伏。</p>
+        <p>山坡与河谷之间存在高差，同一山地的不同坡向接收太阳辐射的条件也有差异。比较植被时，先核对海拔和坡向，再考虑土壤、耕作和放牧等因素。仅凭森林照片不能推算年降水量。</p>
 
+        <!-- 气候图与读图提示：图在上文字在下，右侧可展开提示 -->
+        <div class="climate-figure-wrap">
+          <div class="climate-figure-main">
+            <figure>
+              <img src="images/zhongguo-4.jpg" alt="中国气候类型分布示意图 · 叠加迭部位置">
+              <figcaption>中国气候类型分布示意图 · 叠加迭部位置（教学示意图）</figcaption>
+            </figure>
+          </div>
+          <div class="climate-tip-box">
+            <h4>📖 读图提示（中国尺度）</h4>
+            <button class="climate-tip-toggle" id="climateTipToggle" onclick="toggleClimateTip()">
+              <span>点击展开读图小任务</span>
+              <span class="arrow">▼</span>
+            </button>
+            <div class="climate-tip-content" id="climateTipContent">
+              <p><span class="q">① 我国有哪几种气候类型？</span><br><span class="a">→ 气候复杂多样</span></p>
+              <p><span class="q">② 季风气候主要分布在哪里？</span><br><span class="a">→ 东部广大地区</span></p>
+              <p><span class="q">③ 找到迭部：它位于什么位置？与东部季风区一样吗？</span><br><span class="a">→ 迭部位于青藏高原东缘，属于高原山地气候区，与东部季风区不同，可引向下一尺度观察。</span></p>
+              <p style="font-size:12px;color:#7a857a;margin-top:8px;">注：本图为教学示意图，气候类型界线与等降水量线位置经概化处理；正式出版或公开课使用请基于自然资源部标准地图（含审图号）底图改绘，保持国界、九段线完整。</p>
+            </div>
+          </div>
+        </div>
 
       </div>
     </section>
 
     <!-- 5. 水系分水岭 -->
     <section id="section-river" class="content-section">
-<h2 class="section-title">五、白龙江的水系归属与分水岭</h2>
+      <h2 class="section-title">五、白龙江的水系归属与分水岭</h2>
       <div class="info-card" style="border-top-color:#8fc98f;">
-<div style="margin:18px 0;line-height:1.85"><h3 style="color:#2c5f2d;font-size:18px;margin-bottom:8px">从家乡的一段河流到长江水系</h3><p>白龙江流经迭部，进入四川后汇入嘉陵江，嘉陵江在重庆汇入长江。因此，白龙江是嘉陵江的支流，也属于长江水系。</p><p><strong>汇入关系示意</strong>　白龙江 → 嘉陵江 → 长江<br>对照水系　洮河 → 黄河<br>箭头表示汇入方向，不能据此判断河道走向和实际长度。</p><p>迭山一带的山脊把流向白龙江与洮河的径流分开。分水岭划分了不同的汇水范围，县界划分的是行政区域。要判断二者在哪里重合，需要把详细地形图与行政区划图对照。</p></div>
-
-
-
-
-
+        <div style="margin:18px 0;line-height:1.85">
+          <h3 style="color:#2c5f2d;font-size:18px;margin-bottom:8px">从家乡的一段河流到长江水系</h3>
+          <p>白龙江流经迭部，进入四川后汇入嘉陵江，嘉陵江在重庆汇入长江。因此，白龙江是嘉陵江的支流，也属于长江水系。</p>
+          <p><strong>汇入关系示意</strong>　白龙江 → 嘉陵江 → 长江<br>对照水系　洮河 → 黄河<br>箭头表示汇入方向，不能据此判断河道走向和实际长度。</p>
+          <p>迭山一带的山脊把流向白龙江与洮河的径流分开。分水岭划分了不同的汇水范围，县界划分的是行政区域。要判断二者在哪里重合，需要把详细地形图与行政区划图对照。</p>
+        </div>
       </div>
     </section>
 
@@ -534,13 +765,13 @@
             <tr>
               <td><span class="tb-tag">八年级上册</span>第二章 中国的自然环境<br>第二节 气候</td>
               <td>气候受海陆位置、地形等因素影响；气候对植被的影响。</td>
-<td>联系海拔和坡向，分析山地不同地点的气温和植被差异。</td>
+              <td>联系海拔和坡向，分析山地不同地点的气温和植被差异。</td>
               <td><span class="core-literacy">综合思维</span>：分析海陆位置、地形与气候的相互关系；<span class="core-literacy">人地协调观</span>：理解坡向差异对植被与农业的影响。</td>
             </tr>
             <tr>
               <td><span class="tb-tag">八年级上册</span>第二章 中国的自然环境<br>第三节 河流</td>
               <td>长江与黄河的分水岭；外流河的水文特征。</td>
-<td>追踪白龙江和洮河各自汇入的河流，比较水系和行政区域的范围。</td>
+              <td>追踪白龙江和洮河各自汇入的河流，比较水系和行政区域的范围。</td>
               <td><span class="core-literacy">区域认知</span>：认识流域归属与分水岭空间位置；<span class="core-literacy">综合思维</span>：理解水系与地形的关联；<span class="core-literacy">地理实践力</span>：读图标注分水岭。</td>
             </tr>
           </tbody>
@@ -550,13 +781,21 @@
 
     <!-- 7. 互动探究任务 -->
     <section id="section-task" class="content-section">
-      <h2 class="section-title">七、互动探究任务</h2><div class="lesson-example" style="border-left:4px solid #367449;padding:4px 18px;background:#f3f8f1;margin:12px 0 22px"><div style="margin:18px 0;line-height:1.85"><h3 style="color:#2c5f2d;font-size:18px;margin-bottom:8px">课堂探究 · 白龙江怎样与长江相连？</h3><p><b>学习目标　</b>分清直接汇入的河流和所属水系。</p><p><b>读图与探究　</b>在县域图找到白龙江，查阅第五栏的水系资料，再在教材的长江水系图上找嘉陵江。</p><p><b>成果与自评　</b>画一张有河名和箭头的简图。检查是否写出嘉陵江，箭头是否由支流指向干流。</p></div></div>
+      <h2 class="section-title">七、互动探究任务</h2>
+      <div class="lesson-example" style="border-left:4px solid #367449;padding:4px 18px;background:#f3f8f1;margin:12px 0 22px">
+        <div style="margin:18px 0;line-height:1.85">
+          <h3 style="color:#2c5f2d;font-size:18px;margin-bottom:8px">课堂探究 · 白龙江怎样与长江相连？</h3>
+          <p><b>学习目标　</b>分清直接汇入的河流和所属水系。</p>
+          <p><b>读图与探究　</b>在县域图找到白龙江，查阅第五栏的水系资料，再在教材的长江水系图上找嘉陵江。</p>
+          <p><b>成果与自评　</b>画一张有河名和箭头的简图。检查是否写出嘉陵江，箭头是否由支流指向干流。</p>
+        </div>
+      </div>
       <div class="info-card" style="border-top-color: #f0c040;">
         <h3>任务：在中国地形图上“定位”迭部</h3>
         <p>观察交互地图上的迭部位置，回答以下问题：迭部位于哪两级阶梯的交界处？它北侧和南侧的山脉分别属于什么走向？白龙江最终汇入哪条大河？</p>
         <button class="task-btn" onclick="showTaskFeedback()">查看教师提示 / 提交思路</button>
         <div class="task-feedback" id="task-feedback">
-<strong>教师提示：</strong>先用全国地势图辨认青藏高原东缘，再利用区域地图区分迭山与岷山。白龙江先汇入嘉陵江，嘉陵江再汇入长江。
+          <strong>教师提示：</strong>先用全国地势图辨认青藏高原东缘，再利用区域地图区分迭山与岷山。白龙江先汇入嘉陵江，嘉陵江再汇入长江。
         </div>
       </div>
     </section>
@@ -568,7 +807,6 @@
   数据来源：迭部县人民政府、联合国粮农组织、甘南州统计公报 · 教学用途网站 · 底图 &copy; 高德地图
 </footer>
 
-<!-- 引入 Leaflet 地图库的 JS -->
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
   // ========== 左侧导航点击切换内容 ==========
@@ -580,18 +818,15 @@
       item.addEventListener('click', function(e) {
         const targetId = this.getAttribute('data-target');
 
-        // 移除所有 active 状态
         sidebarItems.forEach(i => i.classList.remove('active'));
         this.classList.add('active');
 
-        // 隐藏所有 section，显示目标 section
         sections.forEach(sec => sec.classList.remove('active-section'));
         const targetSection = document.getElementById(targetId);
         if (targetSection) {
           targetSection.classList.add('active-section');
         }
 
-        // 如果地图容器在隐藏时被显示，需要让 Leaflet 重新计算尺寸
         if (targetId === 'section-map') {
           setTimeout(() => {
             if (window.map && typeof window.map.invalidateSize === 'function') {
@@ -605,7 +840,6 @@
 
   // ========== 地图初始化及图层 ==========
   window.addEventListener('DOMContentLoaded', function() {
-    // 初始化地图
     var map = L.map('china-map', {
       center: [35.0, 103.0],
       zoom: 5,
@@ -613,7 +847,6 @@
     });
     window.map = map;
 
-    // 高德卫星影像
     var gaodeSatellite = L.tileLayer(
       'https://webst0{s}.is.autonavi.com/appmaptile?style=6&x={x}&y={y}&z={z}', {
         subdomains: ['1', '2', '3', '4'],
@@ -640,7 +873,6 @@
     L.control.layers(baseLayers, null, { position: 'topright' }).addTo(map);
     baseLayers["卫星影像 + 注记"].addTo(map);
 
-    // 第一级与第二级阶梯分界线
     var stepLine1 = L.polyline([
       [36.2, 77.5], [37.5, 88.0], [38.7, 98.0], [37.0, 101.5],
       [34.0, 103.0], [30.5, 102.0], [28.0, 100.5]
@@ -652,7 +884,6 @@
       "<b>第一级与第二级阶梯分界线</b><br>大致沿昆仑山—祁连山—横断山分布<br><span style='color:#d97706;'>⛰️ 迭部位于此线东侧的过渡带上</span>"
     );
 
-    // 第二级与第三级阶梯分界线
     var stepLine2 = L.polyline([
       [52.0, 122.5], [47.0, 120.0], [43.0, 118.0], [40.0, 115.0],
       [35.0, 110.5], [31.0, 110.0], [28.0, 110.5], [25.0, 110.5]
@@ -664,7 +895,6 @@
       "<b>第二级与第三级阶梯分界线</b><br>大兴安岭—太行山—巫山—雪峰山<br><span style='color:#2563eb;'>迭部远在此线以西的第二级阶梯上</span>"
     );
 
-    // 迭部县标记
     var diebuMarker = L.circleMarker([34.05, 103.2], {
       radius: 12, color: '#8a2b1d', weight: 3,
       fillColor: '#f0c040', fillOpacity: 0.95, opacity: 1
@@ -674,7 +904,6 @@
     );
     diebuMarker.bindTooltip("迭部", {permanent: true, direction: 'top', className: 'diebu-label'});
 
-    // 秦岭
     var qinlingLine = L.polyline([
       [34.6, 104.0], [34.2, 106.0], [33.9, 108.5], [33.6, 111.0]
     ], {
@@ -682,7 +911,6 @@
     }).addTo(map);
     qinlingLine.bindPopup("<b>秦岭（东西走向）</b><br>迭山属于南秦岭西延部分");
 
-    // 岷山
     var minshanLine = L.polyline([
       [35.2, 103.6], [34.0, 103.6], [32.8, 103.4], [31.5, 103.0]
     ], {
@@ -690,7 +918,6 @@
     }).addTo(map);
     minshanLine.bindPopup("<b>岷山（南北走向）</b><br>江南山地统称岷山");
 
-    // 白龙江
     var bailongLine = L.polyline([
       [34.10, 103.10], [33.75, 103.80], [33.40, 104.50],
       [32.90, 105.20], [32.30, 105.90], [31.80, 106.40]
@@ -699,7 +926,6 @@
     }).addTo(map);
     bailongLine.bindPopup("<b>白龙江流向</b><br>迭部 → 四川（嘉陵江支流）→ 长江");
 
-    // 洮河
     var taoheLine = L.polyline([
       [34.40, 103.00], [34.80, 103.40], [35.10, 103.80], [35.40, 104.20]
     ], {
@@ -707,7 +933,6 @@
     }).addTo(map);
     taoheLine.bindPopup("<b>洮河（黄河支流）示意</b><br>迭部北部迭山主脊以北属洮河水系<br>黄河水系与长江水系在此分水");
 
-    // 城市标注
     L.marker([36.06, 103.83], {icon: L.divIcon({className: 'city-label', html: '兰州', iconSize: [40,20]})})
       .addTo(map)
       .bindTooltip('兰州', {permanent: true, direction: 'center', className: 'city-tooltip'});
@@ -718,7 +943,6 @@
       .addTo(map)
       .bindTooltip('九寨沟', {permanent: true, direction: 'center', className: 'city-tooltip'});
 
-    // 高原与阶梯文字标注
     L.marker([33.5, 92.0], {
       icon: L.divIcon({
         className: 'plateau-label',
@@ -769,7 +993,6 @@
       interactive: false
     }).addTo(map);
 
-    // 缩放级别文字提示
     map.on('zoomend', function() {
       var currentZoom = map.getZoom();
       var scaleLabel = document.getElementById('scale-label');
@@ -788,7 +1011,6 @@
     });
     map.fire('zoomend');
 
-    // 图例控件
     var legend = L.control({position: 'bottomright'});
     legend.onAdd = function (map) {
       var div = L.DomUtil.create('div', 'info legend');
@@ -812,7 +1034,6 @@
     };
     legend.addTo(map);
 
-    // 自定义标签样式
     var style = document.createElement('style');
     style.innerHTML = `
       .city-tooltip {
@@ -852,7 +1073,6 @@
     `;
     document.head.appendChild(style);
 
-    // 首次加载时如果地图section可见，无需操作；但以防万一，延迟刷新一次
     setTimeout(() => {
       if (map) map.invalidateSize();
     }, 200);
@@ -867,6 +1087,19 @@
       } else {
         feedbackDiv.style.display = 'block';
       }
+    }
+  }
+
+  // ========== 新增：气候读图提示展开/收起 ==========
+  function toggleClimateTip() {
+    var content = document.getElementById('climateTipContent');
+    var toggle = document.getElementById('climateTipToggle');
+    if (!content || !toggle) return;
+    content.classList.toggle('open');
+    toggle.classList.toggle('open');
+    var span = toggle.querySelector('span:first-child');
+    if (span) {
+      span.innerText = content.classList.contains('open') ? '点击收拢读图提示' : '点击展开读图小任务';
     }
   }
 </script>
