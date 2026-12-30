@@ -251,17 +251,40 @@
     line-height: 1.35;
   }
 
-  /* ===== 地图卡片（内容不变） ===== */
+  /* ===== 新增：双栏地图布局（匹配参考图） ===== */
+  .map-dual-layout {
+    display: flex;
+    gap: 24px;
+    align-items: stretch;
+    margin-bottom: 32px;
+  }
+  .map-dual-left {
+    flex: 1.1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .map-dual-right {
+    flex: 0.9;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 地图卡片 */
   .map-container {
     background: #fff;
     border-radius: var(--radius-lg);
     overflow: hidden;
     box-shadow: var(--card-shadow);
-    margin-bottom: 32px;
     transition: box-shadow 0.3s ease;
     border: 1px solid rgba(44, 95, 45, 0.06);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
   }
   .map-container:hover { box-shadow: var(--card-hover-shadow); }
+
   .map-header {
     padding: 14px 22px;
     background: linear-gradient(180deg, #f2f7f2 0%, #eef4ee 100%);
@@ -273,12 +296,15 @@
     gap: 10px;
   }
   .map-header h2 {
-    font-size: 15px;
+    font-size: 14px;
     color: var(--primary-deep);
-    font-weight: 500;
+    font-weight: 600;
     letter-spacing: 0.3px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
   }
-  .map-tips {
+  .map-header .map-tips {
     font-size: 12px;
     color: #7a857a;
     background: rgba(255,255,255,0.6);
@@ -286,39 +312,37 @@
     border-radius: 20px;
     border: 1px solid #dce6dc;
   }
-  #province-map {
-    width: 100%;
-    height: 520px;
-    z-index: 1;
-    background: #f0f4f0;
+  .map-header .scale-label {
+    color: var(--accent-earth);
+    font-weight: 600;
   }
 
   .map-controls {
     display: flex;
-    gap: 14px;
+    gap: 10px;
     align-items: center;
     flex-wrap: wrap;
-    padding: 12px 22px;
+    padding: 10px 18px;
     background: linear-gradient(180deg, #fafdfa 0%, #f4f9f4 100%);
     border-bottom: 1px solid #d8e4d8;
   }
   .scale-indicator {
     background: #fff;
-    padding: 6px 18px;
+    padding: 5px 14px;
     border-radius: 30px;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 500;
     color: var(--primary-deep);
     border: 1px solid #c8ddc8;
     box-shadow: 0 2px 6px rgba(0,0,0,0.03);
   }
-  .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn-group { display: flex; gap: 6px; flex-wrap: wrap; }
   .zoom-btn, .basemap-btn {
     background: #fff;
     border: 1px solid #b8d0b8;
     border-radius: 24px;
-    padding: 6px 18px;
-    font-size: 13px;
+    padding: 5px 14px;
+    font-size: 12px;
     cursor: pointer;
     transition: all 0.22s ease;
     color: var(--primary-deep);
@@ -342,6 +366,100 @@
     background: var(--accent-earth);
     border-color: var(--accent-earth);
     box-shadow: 0 4px 12px rgba(138, 43, 29, 0.3);
+  }
+
+  #province-map {
+    width: 100%;
+    flex: 1;
+    min-height: 420px;
+    z-index: 1;
+    background: #f0f4f0;
+  }
+
+  /* 右侧静态对照卡片（复刻参考图右侧） */
+  .static-map-card {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    border: 1px solid rgba(44, 95, 45, 0.06);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .static-map-header {
+    padding: 14px 22px;
+    background: linear-gradient(180deg, #f2f7f2 0%, #eef4ee 100%);
+    border-bottom: 1px solid #d8e4d8;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .static-map-header h2 {
+    font-size: 14px;
+    color: var(--primary-deep);
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .static-map-header .map-tips {
+    font-size: 12px;
+    color: #7a857a;
+    background: rgba(255,255,255,0.6);
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid #dce6dc;
+  }
+  .static-map-body {
+    padding: 16px 18px 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .static-map-body img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+    border: 1px solid #d8e4d8;
+    background: #f6faf6;
+  }
+  .static-map-steps {
+    font-size: 13px;
+    color: #3a4a3a;
+    line-height: 1.75;
+    background: #f8fcf8;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--primary-soft);
+  }
+  .static-map-steps p {
+    margin: 4px 0;
+  }
+  .static-map-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 4px;
+  }
+  .static-map-actions a {
+    display: inline-block;
+    background: var(--primary-mid);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    padding: 8px 20px;
+    border-radius: 30px;
+    transition: all 0.25s;
+    box-shadow: 0 4px 12px rgba(44, 95, 45, 0.25);
+  }
+  .static-map-actions a:hover {
+    background: #1d4d1e;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(44, 95, 45, 0.35);
   }
 
   /* ===== 信息卡片 ===== */
@@ -550,6 +668,18 @@
   }
 
   /* ===== 响应式 ===== */
+  @media (max-width: 1100px) {
+    .map-dual-layout {
+      flex-direction: column;
+    }
+    .map-dual-left, .map-dual-right {
+      flex: 1 1 auto;
+    }
+    #province-map {
+      min-height: 380px;
+    }
+  }
+
   @media (max-width: 960px) {
     .layout { flex-direction: column; }
     .sidebar {
@@ -589,15 +719,16 @@
     header h1 { font-size: 22px; letter-spacing: 2px; }
     header { padding: 30px 18px 24px; }
     .info-grid { grid-template-columns: 1fr; gap: 20px; }
-    #province-map { height: 360px; }
+    #province-map { min-height: 320px; }
     .textbook-table th, .textbook-table td { padding: 10px; font-size: 13px; }
     .img-compare-item img { height: 110px; }
     .img-single-container img { height: 140px; }
-    .map-controls { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .map-controls { flex-direction: column; align-items: flex-start; gap: 8px; }
     .main-content { padding: 20px 14px 36px; }
     .panel-title { font-size: 20px; }
     .textbook-link-box { padding: 20px 16px; }
     .info-card { padding: 20px 18px; }
+    .static-map-body { padding: 12px; }
   }
 </style>
 </head>
@@ -643,26 +774,60 @@
 
     <!-- 面板 1：地图 -->
     <section class="panel active" id="panel-map">
-      <h2 class="panel-title">一、地图上的省域视角</h2><p>先找河西走廊的张掖，再向东南寻找甘南藏族自治州。迭部县位于甘肃南部，邻近四川。比较两地景观时看省内差异，追踪白龙江时则要继续看向省界以外。</p><figure style="margin:18px 0;text-align:center"><img src="images/province-1.jpg" alt="甘肃省地图 · 河西走廊与甘南的相对位置" style="display:block;margin:auto;width:100%;max-width:880px;height:auto;object-fit:contain"><figcaption style="font-size:14px;color:#506350;margin:8px 0">甘肃省地图 · 河西走廊与甘南的相对位置</figcaption></figure>
-      <div class="map-container">
-        <div class="map-header">
-          <h2>📍 拖动 / 缩放地图，观察迭部与川甘边界及阿坝州、甘南州的关系</h2>
-          <span class="map-tips">当前视角：<strong id="scale-label">甘肃省域宏观视角</strong></span>
-        </div>
-        <div class="map-controls">
-          <span class="scale-indicator" id="indicator-text">🏔️ 甘肃省域（缩放级别 5）</span>
-          <div class="btn-group">
-            <button class="basemap-btn active" id="btn-gaode-map">高德标准</button>
-            <button class="basemap-btn" id="btn-gaode-sat">遥感影像</button>
+      <h2 class="panel-title">一、地图上的省域视角</h2>
+      <p>先找河西走廊的张掖，再向东南寻找甘南藏族自治州。迭部县位于甘肃南部，邻近四川。比较两地景观时看省内差异，追踪白龙江时则要继续看向省界以外。</p>
+      <figure style="margin:18px 0;text-align:center"><img src="images/province-1.jpg" alt="甘肃省地图 · 河西走廊与甘南的相对位置" style="display:block;margin:auto;width:100%;max-width:880px;height:auto;object-fit:contain"><figcaption style="font-size:14px;color:#506350;margin:8px 0">甘肃省地图 · 河西走廊与甘南的相对位置</figcaption></figure>
+
+      <!-- 双栏布局：左交互地图，右静态对照图 -->
+      <div class="map-dual-layout">
+        <!-- 左：交互式高德地图（甘肃省域） -->
+        <div class="map-dual-left">
+          <div class="map-container">
+            <div class="map-header">
+              <h2>📍 拖动 / 缩放地图，观察迭部与川甘边界及阿坝州、甘南州的关系</h2>
+              <span class="map-tips">当前视角：<strong id="scale-label" class="scale-label">甘肃省域宏观视角</strong></span>
+            </div>
+            <div class="map-controls">
+              <span class="scale-indicator" id="indicator-text">🏔️ 甘肃省域（缩放级别 5）</span>
+              <div class="btn-group">
+                <button class="basemap-btn active" id="btn-gaode-map">高德标准</button>
+                <button class="basemap-btn" id="btn-gaode-sat">遥感影像</button>
+              </div>
+              <div class="btn-group">
+                <button class="zoom-btn active" data-zoom="5" data-center="36.0,101.0">全省视野</button>
+                <button class="zoom-btn" data-zoom="8" data-center="34.0,103.0">甘南/白龙江</button>
+                <button class="zoom-btn" data-zoom="11" data-center="34.05,103.2">迭部县城</button>
+              </div>
+            </div>
+            <div id="province-map"></div>
           </div>
-          <div class="btn-group">
-            <button class="zoom-btn active" data-zoom="5" data-center="36.0,101.0">全省视野</button>
-            <button class="zoom-btn" data-zoom="8" data-center="34.0,103.0">甘南/白龙江</button>
-            <button class="zoom-btn" data-zoom="11" data-center="34.05,103.2">迭部县城</button>
+        </div>
+
+        <!-- 右：静态甘肃省行政区划对照卡片（按照参考图复刻） -->
+        <div class="map-dual-right">
+          <div class="static-map-card">
+            <div class="static-map-header">
+              <h2>🗺️ 区域对比：迭部—河西地区</h2>
+              <span class="map-tips">迭部位置</span>
+            </div>
+            <div class="static-map-body">
+              <img src="images/shengfen-4.png" alt="甘肃省行政区划图" onerror="this.src='images/shengfen-4.png'; this.alt='中国地形图（占位）'">
+              <div class="static-map-steps">
+                <p><strong>对照读图三步：</strong></p>
+                <p>1. 河西地区在甘肃的什么方位？。</p>
+                <p>2. 迭部县与河西地区相邻吗？。</p>
+                <p>3. 找迭部，在对照交互地图缩放尺度。</p>
+              </div>
+              <div class="static-map-actions">
+                <a href="images/shengfen-4.png.jpg" target="_blank" rel="noopener noreferrer">查看高清原图 ↗</a>
+              </div>
+            </div>
           </div>
         </div>
-        <div id="province-map"></div>
       </div>
+      <!-- 底部提示语（与原版类似） -->
+      <p style="font-size:13px;color:#6a7a6a;margin:6px 0 0;line-height:1.7">💡 地图中展示了中国三级阶梯分界线、主要山脉（秦岭、岷山）、白龙江与洮河示意，以及迭部县位置。缩放地图可体验不同尺度。</p>
+
     </section>
 
     <!-- 面板 2：核心知识点 -->
